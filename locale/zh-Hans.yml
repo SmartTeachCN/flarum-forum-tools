@@ -1,0 +1,10 @@
+fof-gamification:
+  lib:
+    gambits:
+      hot:
+        key: 热门
+fof-best-answer:
+  lib:
+    gambits:
+      qna:
+        key: 问题

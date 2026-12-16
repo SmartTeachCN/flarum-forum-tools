@@ -1,0 +1,138 @@
+.Post-floor { color: var(--muted-color); font-variant-numeric: tabular-nums; }
+
+// The follow action is a sibling of the avatar and content, not a third column.
+.UserHero {
+  .container { grid-template-columns: minmax(0, 1fr) auto; }
+  .UserCard-content { min-width: 0; overflow-wrap: anywhere; }
+  .UserCard-info > .item-bio { margin-inline-end: 0; }
+  .UserCard-info .UserBio { margin-inline: 0; }
+  .UserBio:not(.editing) .UserBio-content { padding-inline: 0; }
+  .UserBio-content { overflow-wrap: anywhere; }
+  @media @tablet-up {
+    .UserCard-profile {
+      grid-template-columns: 104px minmax(0, 1fr);
+      row-gap: 10px;
+      align-items: start;
+      &:has(> .Button--follow-profile) { grid-template-rows: max-content 1fr; }
+      > .UserCard-content { grid-column: 2; grid-row: ~"1 / -1"; }
+      > .Button--follow-profile {
+        grid-column: 1;
+        grid-row: 2;
+        max-width: 100%;
+        white-space: normal;
+        justify-content: center;
+      }
+    }
+  }
+  @media @phone {
+    .UserCard-profile > .Button--follow-profile { justify-self: center; }
+  }
+}
+
+// Reserve one in-flow rail for replies. Tags, views and votes share a wrapping
+// metadata row below the title, rather than overlapping the title or excerpt.
+.DiscussionListItem {
+  .DiscussionListItem-content {
+    .DiscussionListItem-main { min-width: 0; margin-right: 0; }
+    .DiscussionListItem-title { margin-right: 0; overflow-wrap: anywhere; }
+    .DiscussionListItem-stats { width: auto; min-width: 40px; }
+    .DiscussionListItem-info {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      max-width: none;
+      > li { min-width: 0; overflow-wrap: anywhere; }
+      > .item-tags, > .item-discussion-views, > .item-discussion-votes {
+        position: static;
+        max-width: 100%;
+        width: auto;
+        margin: 0;
+        -webkit-mask-image: none;
+        font-size: inherit;
+      }
+      > .item-tags { order: -1; white-space: normal; }
+      .TagsLabel { white-space: normal; }
+      > .item-discussion-votes, > .item-discussion-views { order: 1; white-space: nowrap; }
+      > .item-excerpt { order: 2; flex: 0 0 100%; margin: 0; overflow-wrap: anywhere; }
+    }
+  }
+}
+
+@media @phone {
+  .DiscussionListItem .DiscussionListItem-content {
+    .DiscussionListItem-main, .DiscussionListItem-title { padding-right: 0; }
+    .DiscussionListItem-stats { position: static; align-items: end; }
+    .DiscussionListItem-info { gap: 4px 8px; }
+  }
+  #modern-footer { padding: 0 15px var(--mobile-tab-height, 0); }
+}
+
+// FoF sets a percentage left offset inline. Its 160px child otherwise expands
+// the tablet viewport even while the popover is hidden.
+.Reactions .Reactions--react .CommentPost--Reactions {
+  left: auto !important;
+  right: 0;
+  width: max-content;
+}
+// Keep both navigation buttons in the header's flex flow at every desktop
+// breakpoint. Reserve the expanded gap even when the pin is transparent.
+@media @tablet-up {
+  .App-header .Header-navigation {
+    position: relative;
+    flex: none;
+    .Navigation-pin { margin-left: 1px !important; }
+  }
+}
+
+.SplitPreview-toggle[aria-pressed=true] { color: var(--primary-color); background: var(--control-bg); }
+// Core sizes the composer itself. Propagate that definite height to the grid
+// rather than sizing the grid from the decoded image or the textarea.
+.Composer:not(.minimized):has(.TextEditor--split) {
+  .Composer-content, .ComposerBody, .ComposerBody-content, .TextEditor--split { height: 100%; }
+  .ComposerBody-content { display: flex; flex-direction: column; }
+  .ComposerBody-header { flex: none; }
+  .ComposerBody-editor { flex: 1; min-height: 0; }
+  .TextEditor--split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) auto;
+    .TextEditor-editorContainer, .SplitPreview { min-width: 0; min-height: 0; }
+    .TextEditor-editorContainer { grid-column: 1; grid-row: 1; }
+    .ComposerBody-mentionsWrapper, .ComposerBody-emojiWrapper { height: 100%; }
+    .TextEditor-editor { height: 100% !important; }
+    .TextEditor-controls { grid-column: ~"1 / -1"; grid-row: 2; min-width: 0; }
+    .SplitPreview {
+      grid-column: 2;
+      grid-row: 1;
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding-inline: 16px;
+      border-inline-start: 1px solid var(--control-bg);
+      overflow-wrap: anywhere;
+    }
+  }
+}
+@media (max-width: 767px) {
+  #drawer.App-drawer {
+    width: 84vw; max-width: 340px; --drawer-width: 84vw;
+    border-radius: 0 18px 18px 0; overflow-y: auto; overscroll-behavior: contain;
+    padding-bottom: env(safe-area-inset-bottom);
+    .Header-title { padding-block: 24px; text-align: center; background: var(--control-bg); }
+    .Header-logo { max-height: 52px; max-width: 90%; }
+    .SessionDropdown .Dropdown-toggle { white-space: normal; overflow-wrap: anywhere; text-align: center; }
+    .SessionDropdown .Avatar { --size: 46px; margin: 8px auto; display: block; }
+  }
+  .drawer-backdrop.in { backdrop-filter: blur(4px); }
+  body:has(.App.drawerOpen) { overflow: hidden; }
+  .Composer:not(.minimized):has(.TextEditor--split) {
+    height: 100dvh !important;
+    .TextEditor--split {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: repeat(2, minmax(0, 1fr)) auto;
+      .SplitPreview { grid-column: 1; grid-row: 2; border-inline-start: none; border-top: 1px solid var(--control-bg); padding: 8px; }
+      .TextEditor-controls { grid-row: 3; }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) { #drawer.App-drawer { transition: none; } }
