@@ -27,6 +27,13 @@ Run `composer validate --no-check-publish` and `git ls-files -z '*.php' | xargs 
 
 Before publishing, repeat the functional checks above in a fresh forum and record the exact commit and dependency lock. This development checkout carries no stable release designation.
 
+### Staging checks for user cards
+
+Use the full Staging extension set with the Follow Users profile button enabled. Choose an author with a post and a short bio containing a long URL. Check both light and dark themes at desktop, tablet and phone widths. Repeat as a member who can follow, a member who cannot, the author and a guest. Only eligible viewers should see Follow.
+
+- **STCN-24 — Profile header.** Open the author's posts page. On desktop and tablet, check that Follow sits 10px below the avatar and the details fill the right column. Hiding Follow should leave no empty row. On phones, check the single column and centered button.
+- **STCN-39 — Post avatar preview.** On devices that support previews, click the post avatar and leave the pointer over it. Check the floating card separately. Its width and padding should stay unchanged, the bio should wrap without unexpected scrolling, and the details should remain beside the avatar on wider screens. Open and dismiss the follow options, then leave and reopen the card.
+
 ## License
 
 [MIT](LICENSE.md). Retain all applicable third-party notices.
