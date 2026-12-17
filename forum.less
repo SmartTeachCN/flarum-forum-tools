@@ -1,17 +1,13 @@
 .Post-floor { color: var(--muted-color); font-variant-numeric: tabular-nums; }
 
 // The follow action is a sibling of the avatar and content, not a third column.
-.UserHero {
+.UserHero, .UserCard--popover {
   .container { grid-template-columns: minmax(0, 1fr) auto; }
   .UserCard-content { min-width: 0; overflow-wrap: anywhere; }
-  .UserCard-info > .item-bio { margin-inline-end: 0; }
-  .UserCard-info .UserBio { margin-inline: 0; }
-  .UserBio:not(.editing) .UserBio-content { padding-inline: 0; }
   .UserBio-content { overflow-wrap: anywhere; }
   @media @tablet-up {
     .UserCard-profile {
       grid-template-columns: 104px minmax(0, 1fr);
-      row-gap: 10px;
       align-items: start;
       &:has(> .Button--follow-profile) { grid-template-rows: max-content 1fr; }
       > .UserCard-content { grid-column: 2; grid-row: ~"1 / -1"; }
@@ -23,6 +19,15 @@
         justify-content: center;
       }
     }
+  }
+}
+
+.UserHero {
+  .UserCard-info > .item-bio { margin-inline-end: 0; }
+  .UserCard-info .UserBio { margin-inline: 0; }
+  .UserBio:not(.editing) .UserBio-content { padding-inline: 0; }
+  @media @tablet-up {
+    .UserCard-profile { row-gap: 10px; }
   }
   @media @phone {
     .UserCard-profile > .Button--follow-profile { justify-self: center; }
